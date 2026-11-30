@@ -35,8 +35,8 @@ Everything runs in the browser. There is no backend, account or database.
 Requires Node.js and [pnpm](https://pnpm.io).
 
 ```sh
-git clone https://github.com/akanyane/create_your_festival_poster-next-web.git
-cd create_your_festival_poster-next-web
+git clone https://github.com/akanyane/poster-studio.git
+cd poster-studio
 pnpm install
 pnpm dev
 ```
