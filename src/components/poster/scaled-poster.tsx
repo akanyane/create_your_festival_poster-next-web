@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type RefObject } from "react"
 import { motion } from "motion/react"
+import { type RefObject, useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 import type { PosterDoc } from "@/types/poster"
 import { POSTER_H, POSTER_W, PosterCanvas } from "./poster-canvas"

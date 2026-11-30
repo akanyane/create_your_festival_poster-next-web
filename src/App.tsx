@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, MotionConfig, motion } from "motion/react"
+import { useEffect, useRef, useState } from "react"
 import { EditorPanel } from "@/components/editor/editor-panel"
 import { ScaledPoster } from "@/components/poster/scaled-poster"
 import { Toolbar } from "@/components/toolbar"

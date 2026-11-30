@@ -13,7 +13,9 @@ export function DetailsTab() {
   return (
     <div className="space-y-4">
       <div>
-        <Label className="mb-1" htmlFor="festival-name">Festival name</Label>
+        <Label className="mb-1" htmlFor="festival-name">
+          Festival name
+        </Label>
         <Input
           id="festival-name"
           value={doc.festivalName}
@@ -25,7 +27,9 @@ export function DetailsTab() {
         </p>
       </div>
       <div>
-        <Label className="mb-1" htmlFor="festival-date">Date</Label>
+        <Label className="mb-1" htmlFor="festival-date">
+          Date
+        </Label>
         <Input
           id="festival-date"
           value={doc.festivalDate}
@@ -34,7 +38,9 @@ export function DetailsTab() {
         />
       </div>
       <div>
-        <Label className="mb-1" htmlFor="festival-location">Location</Label>
+        <Label className="mb-1" htmlFor="festival-location">
+          Location
+        </Label>
         <Input
           id="festival-location"
           value={doc.festivalLocation}
@@ -43,7 +49,9 @@ export function DetailsTab() {
         />
       </div>
       <div>
-        <Label className="mb-1" htmlFor="festival-tagline">Tagline</Label>
+        <Label className="mb-1" htmlFor="festival-tagline">
+          Tagline
+        </Label>
         <Input
           id="festival-tagline"
           value={doc.tagline}

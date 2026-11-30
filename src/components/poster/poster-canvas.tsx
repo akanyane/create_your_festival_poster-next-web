@@ -1,7 +1,7 @@
-import { memo, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react"
+import { type CSSProperties, memo, type ReactNode, useLayoutEffect, useRef } from "react"
 import { readableOn } from "@/lib/color"
 import { getFont } from "@/lib/fonts"
-import { getTemplate, type DayStyle, type TitleEffect } from "@/lib/templates"
+import { type DayStyle, getTemplate, type TitleEffect } from "@/lib/templates"
 import type { Artist, PosterDoc } from "@/types/poster"
 import { Decor, PatternOverlay } from "./decor"
 
@@ -41,13 +41,33 @@ function artistSizing(days: number) {
   return { base: 40, step: 3, min: 22, gap: 8 }
 }
 
-function DayHeading({ day, style, accent, text, font }: { day: number; style: DayStyle; accent: string; text: string; font: string }) {
-  const common: CSSProperties = { fontFamily: font, letterSpacing: "0.12em", fontSize: 22, marginBottom: 18, textAlign: "center" }
+function DayHeading({
+  day,
+  style,
+  accent,
+  text,
+  font,
+}: {
+  day: number
+  style: DayStyle
+  accent: string
+  text: string
+  font: string
+}) {
+  const common: CSSProperties = {
+    fontFamily: font,
+    letterSpacing: "0.12em",
+    fontSize: 22,
+    marginBottom: 18,
+    textAlign: "center",
+  }
   switch (style) {
     case "pill":
       return (
         <div style={{ ...common, display: "flex", justifyContent: "center" }}>
-          <span style={{ background: accent, color: readableOn(accent), padding: "6px 22px", borderRadius: 999 }}>DAY {day}</span>
+          <span style={{ background: accent, color: readableOn(accent), padding: "6px 22px", borderRadius: 999 }}>
+            DAY {day}
+          </span>
         </div>
       )
     case "bracket":
@@ -55,11 +75,29 @@ function DayHeading({ day, style, accent, text, font }: { day: number; style: Da
     case "solid":
       return <div style={{ ...common, background: accent, color: readableOn(accent), padding: "6px 0" }}>DAY {day}</div>
     default:
-      return <div style={{ ...common, color: text, borderBottom: `2px solid ${accent}`, paddingBottom: 8 }}>DAY {day}</div>
+      return (
+        <div style={{ ...common, color: text, borderBottom: `2px solid ${accent}`, paddingBottom: 8 }}>DAY {day}</div>
+      )
   }
 }
 
-function ArtistLines({ artists, days, heading, body, headingScale, text, accent }: { artists: Artist[]; days: number; heading: string; body: string; headingScale: number; text: string; accent: string }) {
+function ArtistLines({
+  artists,
+  days,
+  heading,
+  body,
+  headingScale,
+  text,
+  accent,
+}: {
+  artists: Artist[]
+  days: number
+  heading: string
+  body: string
+  headingScale: number
+  text: string
+  accent: string
+}) {
   const { base, step, min, gap } = artistSizing(days)
   // Very wide display faces would wrap headliner names, so shrink the headliner a little for them.
   const headlinerFactor = Math.min(1, headingScale + 0.1)
@@ -142,12 +180,30 @@ export const PosterCanvas = memo(function PosterCanvas({ doc }: { doc: PosterDoc
       <Decor id={template.decor} accent={accent} text={text} />
       <PatternOverlay id={doc.pattern} text={text} />
       {template.frame && (
-        <div style={{ position: "absolute", inset: 26, border: `2px solid ${accent}`, opacity: 0.6, pointerEvents: "none" }} />
+        <div
+          style={{
+            position: "absolute",
+            inset: 26,
+            border: `2px solid ${accent}`,
+            opacity: 0.6,
+            pointerEvents: "none",
+          }}
+        />
       )}
 
-      <div style={{ position: "absolute", inset: 0, padding: "72px 64px 60px", display: "flex", flexDirection: "column" }}>
+      <div
+        style={{ position: "absolute", inset: 0, padding: "72px 64px 60px", display: "flex", flexDirection: "column" }}
+      >
         <header style={{ textAlign: "center", marginBottom: 36 }}>
-          <div style={{ fontFamily: body.family, fontSize: 26, fontWeight: 600, letterSpacing: "0.32em", marginBottom: 18 }}>
+          <div
+            style={{
+              fontFamily: body.family,
+              fontSize: 26,
+              fontWeight: 600,
+              letterSpacing: "0.32em",
+              marginBottom: 18,
+            }}
+          >
             {doc.festivalDate}
           </div>
           <h1
@@ -164,11 +220,22 @@ export const PosterCanvas = memo(function PosterCanvas({ doc }: { doc: PosterDoc
           >
             {doc.festivalName}
           </h1>
-          <div style={{ fontFamily: body.family, fontSize: 28, fontWeight: 500, letterSpacing: "0.18em", marginTop: 22 }}>
+          <div
+            style={{ fontFamily: body.family, fontSize: 28, fontWeight: 500, letterSpacing: "0.18em", marginTop: 22 }}
+          >
             {doc.festivalLocation}
           </div>
           {doc.tagline && (
-            <div style={{ fontFamily: body.family, fontSize: 18, letterSpacing: "0.3em", marginTop: 12, color: accent, fontWeight: 600 }}>
+            <div
+              style={{
+                fontFamily: body.family,
+                fontSize: 18,
+                letterSpacing: "0.3em",
+                marginTop: 12,
+                color: accent,
+                fontWeight: 600,
+              }}
+            >
               {doc.tagline}
             </div>
           )}
@@ -180,7 +247,11 @@ export const PosterCanvas = memo(function PosterCanvas({ doc }: { doc: PosterDoc
               {days.map((day, idx) => (
                 <div
                   key={day}
-                  style={oddLast && idx === days.length - 1 ? { gridColumn: "1 / span 2", width: "50%", justifySelf: "center" } : undefined}
+                  style={
+                    oddLast && idx === days.length - 1
+                      ? { gridColumn: "1 / span 2", width: "50%", justifySelf: "center" }
+                      : undefined
+                  }
                 >
                   <DayHeading day={day} style={template.dayStyle} accent={accent} text={text} font={heading.family} />
                   <ArtistLines

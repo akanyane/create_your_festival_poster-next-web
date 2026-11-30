@@ -17,11 +17,11 @@ Everything runs in the browser. There is no backend, account or database.
 - **Autosave** – your poster is kept in `localStorage` between visits.
 - **Export** – PNG, JPG or PDF, in 4 sizes:
 
-  | Size | Pixels |
-  |---|---|
+  | Size       | Pixels      |
+  | ---------- | ----------- |
   | Poster 2:3 | 1600 × 2400 |
   | Story 9:16 | 1080 × 1920 |
-  | Feed 4:5 | 1080 × 1350 |
+  | Feed 4:5   | 1080 × 1350 |
   | Square 1:1 | 1080 × 1080 |
 
   Story, Feed and Square place the poster on a background that matches your gradient.
@@ -35,7 +35,7 @@ Everything runs in the browser. There is no backend, account or database.
 Requires Node.js and [pnpm](https://pnpm.io).
 
 ```sh
-git clone https://github.com/demosalexas/create_your_festival_poster-next-web.git
+git clone https://github.com/akanyane/create_your_festival_poster-next-web.git
 cd create_your_festival_poster-next-web
 pnpm install
 pnpm dev
@@ -45,12 +45,12 @@ The app will be available at **http://localhost:5173**.
 
 ### Scripts
 
-| Command | What it does |
-|---|---|
-| `pnpm dev` | Start the Vite dev server |
-| `pnpm build` | Type-check (`tsc -b`) and build for production into `dist/` |
-| `pnpm preview` | Serve the production build locally |
-| `pnpm lint` | Run ESLint |
+| Command        | What it does                                                |
+| -------------- | ----------------------------------------------------------- |
+| `pnpm dev`     | Start the Vite dev server                                   |
+| `pnpm build`   | Type-check (`tsc -b`) and build for production into `dist/` |
+| `pnpm preview` | Serve the production build locally                          |
+| `pnpm lint`    | Run ESLint                                                  |
 
 ---
 
@@ -74,6 +74,7 @@ The app will be available at **http://localhost:5173**.
 - **html2canvas-pro** – renders the poster to an image
 - **jsPDF** – PDF export, loaded on demand
 - **Lucide** – icons
+- **Biome** – linting and formatting (plus ESLint for the React hooks rules)
 
 ---
 

@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react"
-import { DragDropProvider } from "@dnd-kit/react"
 import { move } from "@dnd-kit/helpers"
+import { DragDropProvider } from "@dnd-kit/react"
 import { Plus } from "lucide-react"
+import { useMemo, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -93,7 +93,8 @@ export function LineupTab() {
       <div>
         <Label className="mb-1">Lineup</Label>
         <p className="text-xs text-muted-foreground mb-2">
-          Up to {MAX_ARTISTS_PER_DAY} artists per day. The first artist of each day is the headliner and appears largest.
+          Up to {MAX_ARTISTS_PER_DAY} artists per day. The first artist of each day is the headliner and appears
+          largest.
         </p>
         <DragDropProvider
           onDragStart={() => setDragLayout(storeLayout)}

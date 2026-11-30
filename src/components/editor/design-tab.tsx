@@ -1,11 +1,11 @@
 import { useDeferredValue } from "react"
+import { ScaledPoster } from "@/components/poster/scaled-poster"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
-import { ScaledPoster } from "@/components/poster/scaled-poster"
 import { FONTS } from "@/lib/fonts"
-import { PATTERNS, TEMPLATES } from "@/lib/templates"
+import { getTemplate, PATTERNS, TEMPLATES } from "@/lib/templates"
 import { cn } from "@/lib/utils"
 import { usePosterStore } from "@/store/poster-store"
 import type { PatternId, PosterDoc, TemplateId } from "@/types/poster"
@@ -48,8 +48,7 @@ export function DesignTab() {
   const deferred = useDeferredValue(doc)
 
   const thumbDoc = (id: TemplateId): PosterDoc => {
-    const template = TEMPLATES.find((t) => t.id === id)!
-    return { ...deferred, templateId: id, ...template.defaults }
+    return { ...deferred, templateId: id, ...getTemplate(id).defaults }
   }
 
   return (
@@ -88,7 +87,9 @@ export function DesignTab() {
         <div className="grid grid-cols-2 gap-3">
           {COLORS.map(({ key, label }) => (
             <div key={key}>
-              <Label htmlFor={key} className="text-xs mb-1">{label}</Label>
+              <Label htmlFor={key} className="text-xs mb-1">
+                {label}
+              </Label>
               <Input
                 id={key}
                 type="color"

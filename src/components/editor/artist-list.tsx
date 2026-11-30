@@ -1,9 +1,9 @@
-import { memo } from "react"
 import { CollisionPriority } from "@dnd-kit/abstract"
 import { useDroppable } from "@dnd-kit/react"
 import { useSortable } from "@dnd-kit/react/sortable"
-import { AnimatePresence, motion } from "motion/react"
 import { ArrowDown, ArrowUp, GripVertical, X } from "lucide-react"
+import { AnimatePresence, motion } from "motion/react"
+import { memo } from "react"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { MAX_ARTISTS_PER_DAY } from "@/lib/constants"
@@ -145,7 +145,10 @@ export function DayArtists({ day, days, artists, dayCounts, onMove, onChangeDay,
   const atCapacity = artists.length >= MAX_ARTISTS_PER_DAY
 
   return (
-    <div ref={ref} className={cn("border rounded-md p-3 transition-colors", isDropTarget && "bg-primary/5 border-primary/50")}>
+    <div
+      ref={ref}
+      className={cn("border rounded-md p-3 transition-colors", isDropTarget && "bg-primary/5 border-primary/50")}
+    >
       <div className="flex items-center justify-between mb-2">
         <h3 className="font-medium">Day {day}</h3>
         <span className={`text-xs ${atCapacity ? "text-destructive" : "text-muted-foreground"}`}>

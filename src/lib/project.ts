@@ -90,7 +90,10 @@ export function downloadText(filename: string, content: string, mime = "applicat
 const HASH_KEY = "p="
 
 const toBase64Url = (bytes: Uint8Array) =>
-  btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")
+  btoa(String.fromCharCode(...bytes))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "")
 
 const fromBase64Url = (value: string) => {
   const padded = value.replace(/-/g, "+").replace(/_/g, "/")

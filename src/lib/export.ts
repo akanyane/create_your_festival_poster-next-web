@@ -47,14 +47,20 @@ function composeOnCanvas(poster: HTMLCanvasElement, doc: PosterDoc, width: numbe
   const canvas = document.createElement("canvas")
   canvas.width = width
   canvas.height = height
-  const ctx = canvas.getContext("2d")!
+  const ctx = canvas.getContext("2d")
+  if (!ctx) throw new Error("Canvas 2D is not available in this browser.")
 
   // CSS gradient angle: 0deg points up, increasing clockwise.
   const rad = (doc.gradientAngle * Math.PI) / 180
   const dx = Math.sin(rad)
   const dy = -Math.cos(rad)
   const half = (Math.abs(width * dx) + Math.abs(height * dy)) / 2
-  const gradient = ctx.createLinearGradient(width / 2 - dx * half, height / 2 - dy * half, width / 2 + dx * half, height / 2 + dy * half)
+  const gradient = ctx.createLinearGradient(
+    width / 2 - dx * half,
+    height / 2 - dy * half,
+    width / 2 + dx * half,
+    height / 2 + dy * half,
+  )
   gradient.addColorStop(0, doc.backgroundColor1)
   gradient.addColorStop(1, doc.backgroundColor2)
   ctx.fillStyle = gradient
@@ -77,12 +83,7 @@ function download(href: string, filename: string) {
   link.click()
 }
 
-export async function exportPoster(
-  node: HTMLElement,
-  doc: PosterDoc,
-  format: ExportFormat,
-  preset: ExportPreset,
-) {
+export async function exportPoster(node: HTMLElement, doc: PosterDoc, format: ExportFormat, preset: ExportPreset) {
   const rendered = await renderPoster(node)
   const isNative = preset.id === "poster"
   const canvas = isNative ? rendered : composeOnCanvas(rendered, doc, preset.width, preset.height)

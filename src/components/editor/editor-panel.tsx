@@ -1,5 +1,5 @@
-import { useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
+import { useState } from "react"
 import { Card } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import { DesignTab } from "./design-tab"
@@ -14,7 +14,7 @@ const TABS = [
 
 export function EditorPanel() {
   const [active, setActive] = useState<(typeof TABS)[number]["id"]>("details")
-  const Active = TABS.find((t) => t.id === active)!.Component
+  const Active = (TABS.find((t) => t.id === active) ?? TABS[0]).Component
 
   return (
     <motion.div
@@ -29,6 +29,7 @@ export function EditorPanel() {
           {TABS.map((t) => (
             <button
               key={t.id}
+              type="button"
               role="tab"
               aria-selected={active === t.id}
               onClick={() => setActive(t.id)}
