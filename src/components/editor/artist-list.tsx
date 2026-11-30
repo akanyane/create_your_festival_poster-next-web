@@ -10,6 +10,12 @@ import { MAX_ARTISTS_PER_DAY } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 import type { Artist } from "@/types/poster"
 
+/** Each day gets its own color, used on the card edge and on the day header. */
+const DAY_COLORS = ["var(--primary)", "var(--hot)", "var(--cyan)", "var(--amber)"]
+const dayColor = (day: number) => DAY_COLORS[(day - 1) % DAY_COLORS.length]
+
+const PIPS = Array.from({ length: MAX_ARTISTS_PER_DAY }, (_, i) => i + 1)
+
 interface ArtistRowProps {
   artist: Artist
   /** Day the row is currently displayed in; differs from artist.day while dragging across days. */
@@ -48,74 +54,83 @@ const ArtistRow = memo(function ArtistRow({
       animate={{ opacity: 1, height: "auto" }}
       exit={{ opacity: 0, height: 0 }}
       transition={{ duration: 0.2 }}
-      className="overflow-hidden"
+      className={isDragging ? "relative z-10" : "overflow-hidden"}
     >
       <div
         ref={ref}
+        style={{ borderLeftColor: dayColor(group) }}
         className={cn(
-          "flex items-center bg-muted/50 p-2 rounded transition-shadow",
-          isDragging && "shadow-lg ring-2 ring-primary/40 bg-background",
+          "flex items-center gap-1.5 rounded-lg border border-l-[3px] border-white/10 bg-white/[0.04] py-1.5 pl-1.5 pr-1.5 transition-[background-color,box-shadow,transform] hover:bg-white/[0.08]",
+          isDragging && "rotate-1 scale-[1.03] border-primary/60 bg-popover shadow-[4px_4px_0_0_var(--primary)]",
         )}
       >
         <button
           ref={handleRef}
           type="button"
-          className="cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground px-1 touch-none"
+          className="cursor-grab touch-none rounded p-1 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary active:cursor-grabbing"
           title="Drag to reorder or move to another day"
           aria-label={`Drag ${artist.name}`}
         >
-          <GripVertical className="h-4 w-4" />
+          <GripVertical className="size-4" />
         </button>
-        <div className="w-10 h-10 flex-shrink-0 flex flex-col items-center justify-center bg-background rounded-md border">
-          <span className="text-sm font-bold">{position + 1}</span>
+        <span
+          className={cn(
+            "w-6 text-center font-display text-lg font-extrabold leading-none",
+            position === 0 ? "text-primary" : "text-muted-foreground",
+          )}
+        >
+          {position + 1}
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="truncate font-display text-sm font-bold uppercase tracking-wide">{artist.name}</div>
+          {position === 0 && (
+            <div className="font-label text-[0.55rem] uppercase tracking-[0.22em] text-primary">Headliner</div>
+          )}
         </div>
-        <div className="flex-1 ml-3 mr-2 truncate text-sm">{artist.name}</div>
-        <div className="flex items-center gap-0.5 flex-shrink-0">
+        <div className="flex shrink-0 items-center gap-0.5">
           <Button
             variant="ghost"
             size="icon"
-            className="h-8 w-8"
+            className="size-7"
             title="Move up"
             disabled={position === 0}
             onClick={() => onMove(artist.id, "up")}
           >
-            <ArrowUp className="h-4 w-4" />
+            <ArrowUp />
           </Button>
           <Button
             variant="ghost"
             size="icon"
-            className="h-8 w-8"
+            className="size-7"
             title="Move down"
             disabled={isLast}
             onClick={() => onMove(artist.id, "down")}
           >
-            <ArrowDown className="h-4 w-4" />
+            <ArrowDown />
           </Button>
-          <div className="w-[4.5rem] flex-shrink-0">
-            <Select value={String(artist.day)} onValueChange={(v) => onChangeDay(artist.id, Number(v))}>
-              <SelectTrigger className="h-8 w-full text-xs px-2">
-                <SelectValue placeholder="Day" />
-              </SelectTrigger>
-              <SelectContent>
-                {days.map((d) => {
-                  const full = d !== artist.day && (dayCounts[d] ?? 0) >= MAX_ARTISTS_PER_DAY
-                  return (
-                    <SelectItem key={d} value={String(d)} disabled={full}>
-                      Day {d} {full ? "(Full)" : ""}
-                    </SelectItem>
-                  )
-                })}
-              </SelectContent>
-            </Select>
-          </div>
+          <Select value={String(artist.day)} onValueChange={(v) => onChangeDay(artist.id, Number(v))}>
+            <SelectTrigger size="sm" className="w-[5.3rem] px-2 font-label text-[0.65rem] uppercase tracking-wider">
+              <SelectValue placeholder="Day" />
+            </SelectTrigger>
+            <SelectContent>
+              {days.map((d) => {
+                const full = d !== artist.day && (dayCounts[d] ?? 0) >= MAX_ARTISTS_PER_DAY
+                return (
+                  <SelectItem key={d} value={String(d)} disabled={full}>
+                    Day {d} {full ? "(Full)" : ""}
+                  </SelectItem>
+                )
+              })}
+            </SelectContent>
+          </Select>
           <Button
             variant="ghost"
             size="icon"
-            className="h-8 w-8 text-destructive"
+            className="size-7 text-destructive hover:bg-destructive/15"
             title="Remove artist"
             onClick={() => onRemove(artist.id)}
           >
-            <X className="h-4 w-4" />
+            <X />
           </Button>
         </div>
       </div>
@@ -147,16 +162,38 @@ export function DayArtists({ day, days, artists, dayCounts, onMove, onChangeDay,
   return (
     <div
       ref={ref}
-      className={cn("border rounded-md p-3 transition-colors", isDropTarget && "bg-primary/5 border-primary/50")}
+      className={cn(
+        "rounded-xl border border-border bg-black/20 p-3 transition-colors",
+        isDropTarget && "border-primary/60 bg-primary/5",
+      )}
     >
-      <div className="flex items-center justify-between mb-2">
-        <h3 className="font-medium">Day {day}</h3>
-        <span className={`text-xs ${atCapacity ? "text-destructive" : "text-muted-foreground"}`}>
-          {artists.length}/{MAX_ARTISTS_PER_DAY} artists
-        </span>
+      <div className="mb-3 flex items-center justify-between">
+        <h3 className="flex items-center gap-2 font-display text-lg font-extrabold uppercase leading-none">
+          <span className="size-2.5 rounded-full" style={{ background: dayColor(day) }} />
+          Day {day}
+        </h3>
+        <div className="flex items-center gap-2" title={`${artists.length}/${MAX_ARTISTS_PER_DAY} artists`}>
+          <div className="flex gap-0.5">
+            {PIPS.map((n) => (
+              <span
+                key={n}
+                className="h-3 w-1.5 rounded-[1px] transition-colors"
+                style={{ background: n <= artists.length ? dayColor(day) : "rgb(243 238 227 / 12%)" }}
+              />
+            ))}
+          </div>
+          <span
+            className={cn(
+              "font-label text-[0.65rem] tracking-wider",
+              atCapacity ? "text-destructive" : "text-muted-foreground",
+            )}
+          >
+            {artists.length}/{MAX_ARTISTS_PER_DAY}
+          </span>
+        </div>
       </div>
 
-      <div className="space-y-2 min-h-10">
+      <div className="min-h-10 space-y-1.5">
         <AnimatePresence initial={false}>
           {artists.map((artist, i) => (
             <ArtistRow
@@ -174,8 +211,8 @@ export function DayArtists({ day, days, artists, dayCounts, onMove, onChangeDay,
           ))}
         </AnimatePresence>
         {artists.length === 0 && (
-          <p className="text-muted-foreground text-sm italic text-center py-2">
-            No artists for Day {day}. Drop one here.
+          <p className="rounded-lg border border-dashed border-ink/20 py-3 text-center font-label text-[0.65rem] uppercase tracking-[0.18em] text-muted-foreground">
+            Empty stage · drop an act here
           </p>
         )}
       </div>

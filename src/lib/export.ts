@@ -6,16 +6,16 @@ export type ExportFormat = "png" | "jpg" | "pdf"
 
 export interface ExportPreset {
   id: string
-  label: string
+  name: string
   width: number
   height: number
 }
 
 export const EXPORT_PRESETS: ExportPreset[] = [
-  { id: "poster", label: "Poster 2:3 (1600×2400)", width: 1600, height: 2400 },
-  { id: "story", label: "Story 9:16 (1080×1920)", width: 1080, height: 1920 },
-  { id: "feed", label: "Feed 4:5 (1080×1350)", width: 1080, height: 1350 },
-  { id: "square", label: "Square 1:1 (1080×1080)", width: 1080, height: 1080 },
+  { id: "poster", name: "Poster", width: 1600, height: 2400 },
+  { id: "story", name: "Story", width: 1080, height: 1920 },
+  { id: "feed", name: "Feed", width: 1080, height: 1350 },
+  { id: "square", name: "Square", width: 1080, height: 1080 },
 ]
 
 export function slugify(value: string) {
@@ -33,8 +33,12 @@ export async function renderPoster(node: HTMLElement, scale = 2) {
     width: POSTER_W,
     height: POSTER_H,
     onclone: (_doc, el) => {
-      // The on-screen preview is CSS-scaled; export at the true design size.
+      // The on-screen preview is CSS-scaled and tilted by the stage; export at the true design size.
       el.style.transform = "none"
+      for (let node = el.parentElement; node; node = node.parentElement) {
+        node.style.transform = "none"
+        node.style.perspective = "none"
+      }
     },
   })
 }
