@@ -4,6 +4,8 @@ A **React + Vite** app to design a professional-looking **music festival poster*
 
 Everything runs in the browser. There is no backend, account or database.
 
+🔗 **Try it live:** [poster-studio.akanyane.dev](https://poster-studio.akanyane.dev)
+
 ---
 
 ## ✨ Features
