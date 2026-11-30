@@ -62,7 +62,7 @@ export function LineupTab() {
   return (
     <div className="space-y-4">
       <div>
-        <Label className="mb-1">Add artist</Label>
+        <Label className="mb-2">Add artist</Label>
         <div className="flex gap-2">
           <Input
             value={name}
@@ -72,7 +72,7 @@ export function LineupTab() {
             className="flex-1"
           />
           <Select value={String(selectedDay)} onValueChange={(v) => setDay(Number(v))}>
-            <SelectTrigger className="w-20">
+            <SelectTrigger className="w-[5.5rem]">
               <SelectValue placeholder="Day" />
             </SelectTrigger>
             <SelectContent>
@@ -87,12 +87,12 @@ export function LineupTab() {
             <Plus className="h-4 w-4" />
           </Button>
         </div>
-        {message && <p className="text-xs text-destructive mt-1">{message}</p>}
+        {message && <p className="mt-2 font-label text-[0.7rem] text-destructive">{message}</p>}
       </div>
 
       <div>
-        <Label className="mb-1">Lineup</Label>
-        <p className="text-xs text-muted-foreground mb-2">
+        <Label className="mb-2">Lineup</Label>
+        <p className="mb-3 text-xs leading-relaxed text-muted-foreground">
           Up to {MAX_ARTISTS_PER_DAY} artists per day. The first artist of each day is the headliner and appears
           largest.
         </p>

@@ -1,6 +1,6 @@
-import { Download, FileDown, FileUp, Link2, PenLine, Redo2, RotateCcw, Undo2 } from "lucide-react"
+import { Download, Eye, FileDown, FileUp, Link2, PenLine, Redo2, RotateCcw, Undo2 } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
-import { type RefObject, useRef, useState } from "react"
+import { type ReactNode, type RefObject, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { EXPORT_PRESETS, type ExportFormat, exportPoster, slugify } from "@/lib/export"
@@ -11,6 +11,22 @@ interface ToolbarProps {
   posterRef: RefObject<HTMLDivElement | null>
   isEditing: boolean
   onToggleEditing: () => void
+}
+
+/** A labelled, segmented cluster of buttons. */
+function Group({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <span className="hidden font-label text-[0.58rem] uppercase tracking-[0.25em] text-muted-foreground/70 md:block">
+        {label}
+      </span>
+      <div className="flex items-center gap-1 rounded-lg border border-ink/15 bg-black/30 p-1">{children}</div>
+    </div>
+  )
+}
+
+function Text({ children }: { children: ReactNode }) {
+  return <span className="hidden xl:inline">{children}</span>
 }
 
 export function Toolbar({ posterRef, isEditing, onToggleEditing }: ToolbarProps) {
@@ -72,80 +88,100 @@ export function Toolbar({ posterRef, isEditing, onToggleEditing }: ToolbarProps)
 
   return (
     <>
-      <div className="flex flex-wrap justify-end items-center mb-4 gap-2">
-        <Button variant="outline" size="icon" onClick={undo} disabled={!canUndo} title="Undo">
-          <Undo2 className="h-4 w-4" />
-        </Button>
-        <Button variant="outline" size="icon" onClick={redo} disabled={!canRedo} title="Redo">
-          <Redo2 className="h-4 w-4" />
-        </Button>
-        <Button variant="outline" size="icon" onClick={reset} title="Reset poster">
-          <RotateCcw className="h-4 w-4" />
-        </Button>
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-x-4 gap-y-4 rounded-2xl border border-border bg-card/70 p-3 md:backdrop-blur-md">
+        <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
+          <Group label="History">
+            <Button variant="ghost" size="sm" onClick={undo} disabled={!canUndo} title="Undo">
+              <Undo2 />
+              <Text>Undo</Text>
+            </Button>
+            <Button variant="ghost" size="sm" onClick={redo} disabled={!canRedo} title="Redo">
+              <Redo2 />
+              <Text>Redo</Text>
+            </Button>
+            <Button variant="ghost" size="sm" onClick={reset} title="Reset poster">
+              <RotateCcw />
+              <Text>Reset</Text>
+            </Button>
+          </Group>
 
-        <span className="mx-1 h-6 w-px bg-border" />
+          <Group label="Project">
+            <Button variant="ghost" size="sm" onClick={handleShare} title="Copy shareable link">
+              <Link2 />
+              <Text>Share</Text>
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => downloadText(`${slugify(doc.festivalName)}.poster.json`, serializeProject(doc))}
+              title="Save project (.json)"
+            >
+              <FileDown />
+              <Text>Save</Text>
+            </Button>
+            <Button variant="ghost" size="sm" onClick={() => fileRef.current?.click()} title="Open project (.json)">
+              <FileUp />
+              <Text>Open</Text>
+            </Button>
+            <input
+              ref={fileRef}
+              type="file"
+              accept="application/json,.json"
+              className="hidden"
+              onChange={(e) => handleOpen(e.target.files?.[0])}
+            />
+          </Group>
 
-        <Button variant="outline" size="icon" onClick={handleShare} title="Copy shareable link">
-          <Link2 className="h-4 w-4" />
-        </Button>
-        <Button
-          variant="outline"
-          size="icon"
-          onClick={() => downloadText(`${slugify(doc.festivalName)}.poster.json`, serializeProject(doc))}
-          title="Save project (.json)"
-        >
-          <FileDown className="h-4 w-4" />
-        </Button>
-        <Button variant="outline" size="icon" onClick={() => fileRef.current?.click()} title="Open project (.json)">
-          <FileUp className="h-4 w-4" />
-        </Button>
-        <input
-          ref={fileRef}
-          type="file"
-          accept="application/json,.json"
-          className="hidden"
-          onChange={(e) => handleOpen(e.target.files?.[0])}
-        />
+          <Group label="View">
+            <Button variant="ghost" size="sm" onClick={onToggleEditing}>
+              {isEditing ? <Eye /> : <PenLine />}
+              {isEditing ? "Preview" : "Edit"}
+            </Button>
+          </Group>
+        </div>
 
-        <span className="mx-1 h-6 w-px bg-border" />
-
-        <Button variant="outline" onClick={onToggleEditing} className="gap-2 px-4 py-2 h-auto">
-          {isEditing ? (
-            "View Poster"
-          ) : (
-            <>
-              <PenLine className="h-4 w-4" />
-              Edit Poster
-            </>
-          )}
-        </Button>
-
-        <Select value={presetId} onValueChange={setPresetId}>
-          <SelectTrigger className="w-[13.5rem]" aria-label="Export size">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {EXPORT_PRESETS.map((p) => (
-              <SelectItem key={p.id} value={p.id}>
-                {p.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Select value={format} onValueChange={(v) => setFormat(v as ExportFormat)}>
-          <SelectTrigger className="w-24" aria-label="Export format">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="png">PNG</SelectItem>
-            <SelectItem value="jpg">JPG</SelectItem>
-            <SelectItem value="pdf">PDF</SelectItem>
-          </SelectContent>
-        </Select>
-        <Button onClick={handleExport} disabled={busy} className="px-4 py-2 h-auto">
-          <Download className="mr-2 h-4 w-4" />
-          {busy ? "Exporting…" : "Export"}
-        </Button>
+        {/* On phones the export controls dock to the bottom of the screen so they are always one tap away. */}
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/15 bg-background/90 p-3 backdrop-blur-md md:static md:z-auto md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none">
+          <div className="flex items-end gap-2">
+            <div className="flex min-w-0 flex-1 flex-col gap-1.5 md:flex-none">
+              <span className="hidden font-label text-[0.58rem] uppercase tracking-[0.25em] text-muted-foreground/70 md:block">
+                Export
+              </span>
+              <div className="flex gap-2">
+                <Select value={presetId} onValueChange={setPresetId}>
+                  <SelectTrigger className="min-w-0 flex-1 md:w-[12rem] md:flex-none" aria-label="Export size">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {EXPORT_PRESETS.map((p) => (
+                      <SelectItem key={p.id} value={p.id}>
+                        {p.name}
+                        <span className="text-muted-foreground max-sm:hidden">
+                          {" "}
+                          {p.width}×{p.height}
+                        </span>
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <Select value={format} onValueChange={(v) => setFormat(v as ExportFormat)}>
+                  <SelectTrigger className="w-24" aria-label="Export format">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="png">PNG</SelectItem>
+                    <SelectItem value="jpg">JPG</SelectItem>
+                    <SelectItem value="pdf">PDF</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <Button onClick={handleExport} disabled={busy} size="lg">
+              <Download />
+              {busy ? "Exporting…" : "Export"}
+            </Button>
+          </div>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -155,7 +191,7 @@ export function Toolbar({ posterRef, isEditing, onToggleEditing }: ToolbarProps)
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-full bg-foreground px-4 py-2 text-sm text-background shadow-lg"
+            className="fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-md border border-black bg-primary px-4 py-2 font-label text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-[4px_4px_0_0_var(--ink)] md:bottom-6"
           >
             {notice}
           </motion.div>

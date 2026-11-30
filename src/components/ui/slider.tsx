@@ -32,7 +32,7 @@ function Slider({
       <SliderPrimitive.Track
         data-slot="slider-track"
         className={cn(
-          "bg-muted relative grow overflow-hidden rounded-full data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5",
+          "relative grow overflow-hidden rounded-full border border-white/10 bg-black/60 shadow-[inset_0_1px_3px_rgba(0,0,0,0.8)] data-[orientation=horizontal]:h-2 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-2",
         )}
       >
         <SliderPrimitive.Range
@@ -45,7 +45,7 @@ function Slider({
           data-slot="slider-thumb"
           // biome-ignore lint/suspicious/noArrayIndexKey: thumbs have no identity beyond their position
           key={index}
-          className="border-primary bg-background ring-ring/50 block size-4 shrink-0 rounded-full border shadow-sm transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
+          className="relative block h-6 w-3.5 shrink-0 cursor-grab rounded-[3px] border border-black/60 bg-ink shadow-[2px_2px_0_0_rgba(0,0,0,0.6)] transition-colors after:absolute after:inset-x-[3px] after:top-1/2 after:h-px after:bg-black/70 hover:bg-primary focus-visible:bg-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 active:cursor-grabbing disabled:pointer-events-none disabled:opacity-50"
         />
       ))}
     </SliderPrimitive.Root>
