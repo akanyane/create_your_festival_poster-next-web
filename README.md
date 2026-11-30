@@ -10,7 +10,7 @@ Everything runs in the browser. There is no backend, account or database.
 
 - **6 design templates** – Retro Sunset, Neon Nights, Minimal, Grunge, Tropical and Cyberpunk, each with its own decorations, title effect and day-heading style.
 - **Full design control** – 14 Google Fonts (separate heading and body font), 4 colors, gradient angle and textures (film grain, grid, halftone).
-- **Lineup builder** – up to 4 days and 6 artists per day. Drag artists to reorder them or move them between days, or use the arrow buttons and the day selector. The first artist of each day is the headliner and is shown largest.
+- **Lineup builder** – up to 4 days and 6 artists per day. Drag artists to reorder them or move them between days, or use the arrow buttons and the day selector. Rename an artist in place with the pencil button or by double-clicking the name, keeping its position. The first artist of each day is the headliner and is shown largest.
 - **Live preview** – the poster updates as you type, with animated transitions between templates.
 - **Auto-fit layout** – long names or a full lineup scale down to fit instead of overflowing.
 - **Undo / redo** – up to 50 steps.
@@ -59,7 +59,7 @@ The app will be available at **http://localhost:5173**.
 ## 🎨 How to use
 
 1. **Details** – set the festival name, date, location, tagline and number of days.
-2. **Lineup** – add artists and assign them to a day. Drag the handle (⋮⋮) to reorder, or to move an artist to another day. A day holds at most 6 artists.
+2. **Lineup** – add artists and assign them to a day. Drag the handle (⋮⋮) to reorder, or to move an artist to another day. To fix a name, click the pencil (or double-click the name), then press Enter to save or Esc to cancel. A day holds at most 6 artists.
 3. **Design** – choose a template, then adjust fonts, colors, gradient angle and texture. Applying a template resets colors, fonts and texture.
 4. **Export** – pick a size and a format, then click **Export**.
 5. **Save or share** – use the toolbar to copy a shareable link or save the project as a file.

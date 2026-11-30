@@ -36,7 +36,7 @@ export function EditorPanel() {
 
   return (
     <motion.div
-      className="order-2 w-full md:sticky md:top-6 md:order-1 md:w-2/5"
+      className="order-2 w-full md:sticky md:top-6 md:order-1 md:w-[43%]"
       initial={{ opacity: 0, x: -28 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -28 }}

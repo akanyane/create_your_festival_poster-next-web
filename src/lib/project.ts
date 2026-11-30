@@ -1,3 +1,4 @@
+import { normalizeArtistName } from "@/lib/artist"
 import { MAX_ARTISTS_PER_DAY, MAX_DAYS, MIN_DAYS } from "@/lib/constants"
 import { FONTS } from "@/lib/fonts"
 import { PATTERNS, TEMPLATES } from "@/lib/templates"
@@ -27,7 +28,7 @@ export function sanitizeDoc(raw: unknown): PosterDoc {
   if (Array.isArray(raw.artists)) {
     for (const item of raw.artists) {
       if (!isRecord(item) || typeof item.name !== "string") continue
-      const name = item.name.trim().slice(0, 40).toUpperCase()
+      const name = normalizeArtistName(item.name)
       const day = Math.round(Number(item.day))
       if (!name || !(day >= 1 && day <= days)) continue
       const used = perDay.get(day) ?? 0
