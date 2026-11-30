@@ -45,12 +45,14 @@ The app will be available at **http://localhost:5173**.
 
 ### Scripts
 
-| Command        | What it does                                                |
-| -------------- | ----------------------------------------------------------- |
-| `pnpm dev`     | Start the Vite dev server                                   |
-| `pnpm build`   | Type-check (`tsc -b`) and build for production into `dist/` |
-| `pnpm preview` | Serve the production build locally                          |
-| `pnpm lint`    | Run ESLint                                                  |
+| Command         | What it does                                                   |
+| --------------- | -------------------------------------------------------------- |
+| `pnpm dev`      | Start the Vite dev server                                      |
+| `pnpm build`    | Type-check (`tsc -b`) and build for production into `dist/`    |
+| `pnpm preview`  | Serve the production build locally                             |
+| `pnpm lint`     | Check lint, formatting and import order with Biome (read-only) |
+| `pnpm lint:fix` | Same as `lint`, applying the safe fixes                        |
+| `pnpm format`   | Format the code with Biome                                     |
 
 ---
 
@@ -74,7 +76,7 @@ The app will be available at **http://localhost:5173**.
 - **html2canvas-pro** – renders the poster to an image
 - **jsPDF** – PDF export, loaded on demand
 - **Lucide** – icons
-- **Biome** – linting and formatting (plus ESLint for the React hooks rules)
+- **Biome** – linting, formatting and import ordering
 
 ---
 
