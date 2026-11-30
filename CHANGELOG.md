@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/akanyane/create_your_festival_poster-next-web/compare/v1.1.0...v1.2.0) (2026-11-30)
+
+
+### Features
+
+* **lineup:** edit an artist's name in place ([#5](https://github.com/akanyane/create_your_festival_poster-next-web/issues/5)) ([92baf71](https://github.com/akanyane/create_your_festival_poster-next-web/commit/92baf710024c5a2831dbfcbd7b33e80ef7687ac6))
+
 ## [1.1.0](https://github.com/akanyane/create_your_festival_poster-next-web/compare/v1.0.0...v1.1.0) (2026-11-30)
 
 
