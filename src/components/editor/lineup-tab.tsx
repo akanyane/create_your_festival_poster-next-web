@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { MAX_ARTIST_NAME_LENGTH } from "@/lib/artist"
 import { MAX_ARTISTS_PER_DAY } from "@/lib/constants"
 import { usePosterStore } from "@/store/poster-store"
 import type { Artist } from "@/types/poster"
@@ -21,6 +22,7 @@ export function LineupTab() {
   const artists = usePosterStore((s) => s.doc.artists)
   const festivalDays = usePosterStore((s) => s.doc.festivalDays)
   const addArtist = usePosterStore((s) => s.addArtist)
+  const renameArtist = usePosterStore((s) => s.renameArtist)
   const removeArtist = usePosterStore((s) => s.removeArtist)
   const moveArtist = usePosterStore((s) => s.moveArtist)
   const changeArtistDay = usePosterStore((s) => s.changeArtistDay)
@@ -68,6 +70,7 @@ export function LineupTab() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Artist name"
+            maxLength={MAX_ARTIST_NAME_LENGTH}
             onKeyDown={(e) => e.key === "Enter" && handleAdd()}
             className="flex-1"
           />
@@ -124,6 +127,7 @@ export function LineupTab() {
                 dayCounts={dayCounts}
                 onMove={moveArtist}
                 onChangeDay={handleChangeDay}
+                onRename={renameArtist}
                 onRemove={removeArtist}
               />
             ))}

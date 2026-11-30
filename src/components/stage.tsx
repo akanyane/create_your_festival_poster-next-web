@@ -44,7 +44,7 @@ export function Stage({ doc, posterRef, wide }: StageProps) {
   }
 
   return (
-    <div className={cn("relative order-1 w-full md:order-2", wide ? "mx-auto max-w-[800px]" : "md:w-3/5")}>
+    <div className={cn("relative order-1 w-full md:order-2", wide ? "mx-auto max-w-[800px]" : "md:w-[57%]")}>
       <div aria-hidden="true" className="pointer-events-none absolute -inset-10 -z-10">
         <div
           className="absolute -left-6 top-0 size-3/4 rounded-full opacity-50 blur-[90px] transition-colors duration-700"

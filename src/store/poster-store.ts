@@ -1,5 +1,6 @@
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
+import { normalizeArtistName } from "@/lib/artist"
 import { MAX_ARTISTS_PER_DAY, MAX_DAYS, MIN_DAYS } from "@/lib/constants"
 import { getTemplate } from "@/lib/templates"
 import type { Artist, PosterDoc, TemplateId } from "@/types/poster"
@@ -53,6 +54,8 @@ interface PosterState {
   loadDoc: (doc: PosterDoc) => void
   setDays: (days: number) => void
   addArtist: (name: string, day: number) => boolean
+  /** Renames an artist in place, keeping its id, day and position. One undo step; no-op if empty or unchanged. */
+  renameArtist: (id: string, name: string) => void
   removeArtist: (id: string) => void
   moveArtist: (id: string, direction: "up" | "down") => void
   changeArtistDay: (id: string, day: number) => boolean
@@ -101,13 +104,23 @@ export const usePosterStore = create<PosterState>()(
           }, "days"),
 
         addArtist: (name, day) => {
-          const trimmed = name.trim()
-          if (!trimmed || countOnDay(get().doc.artists, day) >= MAX_ARTISTS_PER_DAY) return false
+          const normalized = normalizeArtistName(name)
+          if (!normalized || countOnDay(get().doc.artists, day) >= MAX_ARTISTS_PER_DAY) return false
           edit((doc) => ({
             ...doc,
-            artists: [...doc.artists, { id: newId(), name: trimmed.toUpperCase(), day }],
+            artists: [...doc.artists, { id: newId(), name: normalized, day }],
           }))
           return true
+        },
+
+        renameArtist: (id, name) => {
+          const normalized = normalizeArtistName(name)
+          if (!normalized) return
+          edit((doc) =>
+            doc.artists.some((a) => a.id === id && a.name !== normalized)
+              ? { ...doc, artists: doc.artists.map((a) => (a.id === id ? { ...a, name: normalized } : a)) }
+              : doc,
+          )
         },
 
         removeArtist: (id) => edit((doc) => ({ ...doc, artists: doc.artists.filter((a) => a.id !== id) })),
